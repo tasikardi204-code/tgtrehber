@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediVision | Tıbbi Görüntüleme Teknikleri Rehberi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+    .glass { background: rgba(255, 255, 255, 0.85); backdrop-filter: blur(12px); }
+    .modal-backdrop { background: rgba(15, 23, 42, 0.65); backdrop-filter: blur(4px); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-teal-600 text-white flex items-center justify-center font-bold text-lg shadow-sm">M</div>
+        <span class="font-bold text-xl tracking-tight text-slate-900">Medi<span class="text-teal-600">Vision</span></span>
+      </a>
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600">
+        <a href="#teknikler" class="hover:text-teal-600 transition">Görüntüleme Teknikleri</a>
+        <a href="#karsilastirma" class="hover:text-teal-600 transition">Karşılaştırma Tablosu</a>
+        <a href="#vaka-secici" class="hover:text-teal-600 transition">Vaka Simülatörü</a>
+        <a href="#quiz" class="hover:text-teal-600 transition">Bilgi Testi</a>
+      </nav>
+      <a href="#vaka-secici" class="bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold px-4 py-2 rounded-lg transition shadow-sm">
+        Yöntem Seç
+      </a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden bg-gradient-to-br from-slate-900 via-slate-800 to-teal-950 text-white py-20 lg:py-28">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-500/20 border border-teal-400/30 text-teal-300 text-xs font-semibold uppercase tracking-wider mb-6">
+          Radyoloji & Nükleer Tıp Eğitici Rehber
+        </span>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+          Modern <span class="text-teal-400">Tıbbi Görüntüleme</span> Tekniklerini Keşfedin
+        </h1>
+        <p class="text-lg sm:text-xl text-slate-300 leading-relaxed mb-8">
+          Röntgen, Bilgisayarlı Tomografi (BT), Manyetik Rezonans (MR), Ultrasonografi (USG), PET-BT ve Mamografi yöntemlerinin çalışma prensiplerini, radyasyon profillerini ve klinik kullanım alanlarını etkileşimli olarak inceleyin.
+        </p>
+        <div class="flex flex-wrap gap-4">
+          <a href="#teknikler" class="bg-teal-500 hover:bg-teal-400 text-slate-950 font-bold px-6 py-3.5 rounded-xl transition shadow-lg">
+            Teknikleri İncele
+          </a>
+          <a href="#karsilastirma" class="bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-6 py-3.5 rounded-xl transition">
+            Karşılaştırma Tablosu
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Techniques Section -->
+  <section id="teknikler" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+      <div>
+        <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Temel Görüntüleme Modaliteleri</h2>
+        <p class="text-slate-600 mt-2">Detaylı çalışma prensibi, endikasyon ve kontrendikasyon bilgileri için kartlara tıklayın.</p>
+      </div>
+      <div class="flex flex-wrap gap-2" id="filter-buttons">
+        <button data-filter="all" class="filter-btn active px-4 py-2 rounded-lg text-sm font-semibold bg-teal-600 text-white transition">Tümü (6)</button>
+        <button data-filter="ionizing" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">İyonlaştırıcı Radyasyon İçeren</button>
+        <button data-filter="non-ionizing" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">Radyasyon İçermeyen</button>
+      </div>
+    </div>
+
+    <div id="cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Cards injected by JS -->
+    </div>
+  </section>
+
+  <!-- Comparison Table -->
+  <section id="karsilastirma" class="py-20 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl mb-10">
+        <h2 class="text-3xl font-bold text-slate-900 tracking-tight">Klinik Karşılaştırma Tablosu</h2>
+        <p class="text-slate-600 mt-2">Enerji kaynağı, radyasyon dozu, çekim süresi ve doku duyarlılığına göre modalitelerin özeti.</p>
+      </div>
+
+      <div class="overflow-x-auto rounded-2xl border border-slate-200 shadow-sm">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-slate-900 text-white text-xs uppercase tracking-wider">
+              <th class="py-4 px-5 font-semibold">Yöntem</th>
+              <th class="py-4 px-5 font-semibold">Enerji / Fiziksel Prensip</th>
+              <th class="py-4 px-5 font-semibold">İyonlaştırıcı Radyasyon</th>
+              <th class="py-4 px-5 font-semibold">Ortalama Süre</th>
+              <th class="py-4 px-5 font-semibold">En Güçlü Olduğu Alan</th>
+              <th class="py-4 px-5 font-semibold">Gebelikte Güvenlik</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-sm">
+            <tr class="hover:bg-slate-50">
+              <td class="py-4 px-5 font-bold text-slate-900">Röntgen (X-Ray)</td>
+              <td class="py-4 px-5">X-Işınları (2D Projeksiyon)</td>
+              <td class="py-4 px-5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Düşük Doz</span></td>
+              <td class="py-4 px-5">1–5 dakika</td>
+              <td class="py-4 px-5">Kemik kırıkları, akciğer grafisi</td>
+              <td class="py-4 px-5 text-amber-700 font-medium">Zorunlu hallerde (kurşun önlükle)</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-4 px-5 font-bold text-slate-900">Bilgisayarlı Tomografi (BT)</td>
+              <td class="py-4 px-5">X-Işınları + Dedektör (3D Kesit)</td>
+              <td class="py-4 px-5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">Orta–Yüksek Doz</span></td>
+              <td class="py-4 px-5">5–15 dakika</td>
+              <td class="py-4 px-5">Acil travma, iç kanama, akciğer, kemik detay</td>
+              <td class="py-4 px-5 text-rose-700 font-medium">Kaçınılır (hayati tehlike hariç)</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-4 px-5 font-bold text-slate-900">Manyetik Rezonans (MR)</td>
+              <td class="py-4 px-5">Güçlü Manyetik Alan + Radyofrekans</td>
+              <td class="py-4 px-5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Yok</span></td>
+              <td class="py-4 px-5">20–45 dakika</td>
+              <td class="py-4 px-5">Beyin, omurilik, kas-iskelet, yumuşak doku</td>
+              <td class="py-4 px-5 text-emerald-700 font-medium">Güvenli (1. trimester sonrası tercih)</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-4 px-5 font-bold text-slate-900">Ultrasonografi (USG)</td>
+              <td class="py-4 px-5">Yüksek Frekanslı Ses Dalgaları</td>
+              <td class="py-4 px-5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Yok</span></td>
+              <td class="py-4 px-5">10–20 dakika</td>
+              <td class="py-4 px-5">Gebelik takibi, batın organları, tiroid, Doppler</td>
+              <td class="py-4 px-5 text-emerald-700 font-medium">Tamamen Güvenli (İlk tercih)</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-4 px-5 font-bold text-slate-900">PET-BT</td>
+              <td class="py-4 px-5">Pozitron Emisyonu (FDG) + BT</td>
+              <td class="py-4 px-5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">Yüksek Doz</span></td>
+              <td class="py-4 px-5">60–90 dakika</td>
+              <td class="py-4 px-5">Onkolojik evreleme, metastaz, metabolik aktivite</td>
+              <td class="py-4 px-5 text-rose-700 font-medium">Kontrendike</td>
+            </tr>
+            <tr class="hover:bg-slate-50">
+              <td class="py-4 px-5 font-bold text-slate-900">Mamografi</td>
+              <td class="py-4 px-5">Düşük Enerjili X-Işınları</td>
+              <td class="py-4 px-5"><span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Çok Düşük Doz</span></td>
+              <td class="py-4 px-5">10–15 dakika</td>
+              <td class="py-4 px-5">Meme kanseri taraması ve mikrokalsifikasyonlar</td>
+              <td class="py-4 px-5 text-amber-700 font-medium">Gerekmedikçe yapılmaz (USG seçilir)</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clinical Case Simulator -->
+  <section id="vaka-secici" class="py-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-slate-900 rounded-3xl p-8 md:p-12 text-white shadow-xl">
+      <div class="max-w-2xl mb-8">
+        <span class="text-teal-400 text-xs font-bold uppercase tracking-wider">Klinik Karar Destek Simülatörü</span>
+        <h2 class="text-3xl font-bold mt-2">Hangi Klinik Durumda Hangi Yöntem Seçilir?</h2>
+        <p class="text-slate-300 mt-2">Aşağıdaki senaryolardan birini seçerek öncelikli görüntüleme yöntemini ve gerekçesini inceleyin.</p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 flex flex-col gap-3" id="case-buttons">
+          <!-- Case buttons injected by JS -->
+        </div>
+        <div class="lg:col-span-7 bg-slate-800/80 border border-slate-700 rounded-2xl p-6 md:p-8" id="case-result">
+          <!-- Case result injected by JS -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Quiz -->
+  <section id="quiz" class="py-20 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-10">
+        <h2 class="text-3xl font-bold text-slate-900">Kendini Test Et: 5 Soruluk Bilgi Yarışması</h2>
+        <p class="text-slate-600 mt-2">Tıbbi görüntüleme teknikleri hakkındaki temel bilgilerinizi ölçün.</p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 md:p-8" id="quiz-container">
+        <!-- Quiz injected by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-slate-950 text-slate-400 py-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+      <div class="flex items-center gap-2">
+        <span class="font-bold text-white">MediVision</span>
+        <span>• Tıbbi Görüntüleme Teknikleri Eğitim Platformu</span>
+      </div>
+      <p class="text-xs text-slate-500">Bu içerik bilgilendirme ve eğitim amaçlıdır; tıbbi tanı yerine geçmez.</p>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white rounded-2xl max-w-2xl w-full p-6 md:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button id="close-modal" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-slate-600 font-bold">✕</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    const modalities = [
+      {
+        id: 'xray',
+        name: 'Röntgen (Direkt Grafi)',
+        category: 'ionizing',
+        badge: 'İyonlaştırıcı Radyasyon',
+        badgeColor: 'bg-amber-100 text-amber-800',
+        summary: 'X-ışınlarının dokulardan farklı oranlarda geçerek dedektör üzerinde 2 boyutlu gölge görüntü oluşturması prensibine dayanır.',
+        principle: 'X-ışını tüpünden çıkan fotonlar vücuttan geçerken kemik gibi yoğun dokular tarafından daha fazla absorbe edilir (beyaz görünür), hava içeren akciğer gibi yapılar ise ışını geçirir (siyah görünür).',
+        indications: ['Kemik kırıkları ve çıkıklar', 'Akciğer enfeksiyonları (pnömoni) ve pnömotoraks', 'Diş hekimliği görüntülemeleri', 'Skolyoz ve eklem değerlendirmeleri'],
+        advantages: ['Çok hızlıdır (saniyeler sürer)', 'Maliyeti düşüktür ve yaygın erişilebilir', 'Radyasyon dozu BT’ye kıyasla çok düşüktür'],
+        contraindications: ['Gebelikte zorunlu olmadıkça kaçınılır', 'Yumuşak doku ayrımı sınırlıdır']
+      },
+      {
+        id: 'ct',
+        name: 'Bilgisayarlı Tomografi (BT)',
+        category: 'ionizing',
+        badge: 'İyonlaştırıcı Radyasyon',
+        badgeColor: 'bg-rose-100 text-rose-800',
+        summary: 'Hasta etrafında dönen X-ışını tüpü ve dedektörler yardımıyla vücudun kesitsel ve 3 boyutlu detaylı görüntülerini oluşturur.',
+        principle: 'Farklı açılardan alınan çok sayıda X-ışını projeksiyonu bilgisayar algoritmalarıyla işlenerek aksiyal, koronal ve sagital kesitler elde edilir. Damar ve organ ayrımı için iyotlu kontrast madde kullanılabilir.',
+        indications: ['Acil kafa ve vücut travmaları', 'Beyin kanaması şüphesi', 'Akciğer embolisi ve toraks patolojileri', 'Böbrek taşları ve kompleks kırıklar'],
+        advantages: ['Saniyeler içinde tüm vücut taraması yapabilir', 'Kemik, akciğer ve akut kanamayı göstermede üstündür', 'Üç boyutlu rekonstrüksiyon imkanı sunar'],
+        contraindications: ['Yüksek radyasyon dozu nedeniyle gereksiz tekrardan kaçınılmalıdır', 'İyotlu kontrast madde alerjisi veya ağır böbrek yetmezliği']
+      },
+      {
+        id: 'mri',
+        name: 'Manyetik Rezonans (MR)',
+        category: 'non-ionizing',
+        badge: 'Radyasyon İçermez',
+        badgeColor: 'bg-emerald-100 text-emerald-800',
+        summary: 'Güçlü manyetik alan ve radyo dalgaları kullanarak vücuttaki hidrojen atomlarının sinyallerinden yüksek çözünürlüklü yumuşak doku görüntüleri üretir.',
+        principle: 'Vücuttaki su ve yağ moleküllerinde bulunan hidrojen protonları güçlü manyetik alanda hizalanır. Radyofrekans darbeleriyle uyarılan protonların eski konumlarına dönerken yaydığı sinyaller görüntüye dönüştürülür.',
+        indications: ['Beyin tümörleri, inme (iskemi) ve MS plakları', 'Omurilik ve disk hernileri (bel/boyun fıtığı)', 'Diz, omuz bağ ve menisküs yaralanmaları', 'Karaciğer, safra yolları (MRCP) ve pelvik organlar'],
+        advantages: ['İyonlaştırıcı radyasyon içermez', 'Yumuşak doku kontrast çözünürlüğü en yüksek yöntemdir'],
+        contraindications: ['MR uyumsuz kalp pili, koklear implant veya metalik yabancı cisimler', 'Klostrofobi (kapalı alan korkusu) ve uzun çekim süresi']
+      },
+      {
+        id: 'usg',
+        name: 'Ultrasonografi (USG)',
+        category: 'non-ionizing',
+        badge: 'Radyasyon İçermez',
+        badgeColor: 'bg-emerald-100 text-emerald-800',
+        summary: 'İnsan kulağının duyamayacağı yüksek frekanslı ses dalgalarının dokulardan yansımasıyla gerçek zamanlı görüntü oluşturan yöntemdir.',
+        principle: 'Prob (transdüser) içindeki piezoelektrik kristaller ses dalgaları gönderir ve dokulardan geri yansıyan ekoları algılar. Doppler özelliği ile kan akım hızı ve yönü de ölçülebilir.',
+        indications: ['Gebelik ve fetal gelişim takibi', 'Karaciğer, safra kesesi, böbrek ve tiroid incelemeleri', 'Damar tıkanıklıkları (Renkli Doppler USG)', 'Yumuşak doku kitleleri ve biyopsi rehberliği'],
+        advantages: ['Tamamen zararsızdır, radyasyon içermez', 'Gerçek zamanlı ve dinamik inceleme sağlar', 'Yatak başında uygulanabilir ve ekonomiktir'],
+        contraindications: ['Gaz içeren bağırsaklar ve kemik arkasındaki yapıları görüntüleyemez', 'Görüntü kalitesi uygulayıcı deneyimine bağlıdır']
+      },
+      {
+        id: 'petct',
+        name: 'PET-BT (Pozitron Emisyon Tomografisi)',
+        category: 'ionizing',
+        badge: 'Nükleer Tıp + BT',
+        badgeColor: 'bg-purple-100 text-purple-800',
+        summary: 'Hücrelerin metabolik aktivitesini gösteren PET ile anatomik detay sağlayan BT’yi tek cihazda birleştiren hibrid görüntüleme yöntemidir.',
+        principle: 'Hastaya damar yoluyla radyoaktif işaretli glukoz analoğu (18F-FDG) verilir. Kanser hücreleri gibi metabolizması hızlı dokular bu maddeyi daha fazla tutar ve yayılan gama ışınları tespit edilir.',
+        indications: ['Kanser evreleme ve tedaviye yanıt değerlendirmesi', 'Nüks ve metastaz taraması', 'Alzheimer ve epilepsi odağı araştırmaları', 'Miyokard canlılık değerlendirmesi'],
+        advantages: ['Hastalıkları anatomik değişiklik oluşmadan moleküler düzeyde saptar', 'Tek seansta tüm vücut metabolik ve anatomik haritası çıkarılır'],
+        contraindications: ['Gebelik kesin kontrendikasyondur', 'Emziren annelerde çekim sonrası belirli süre emzirmeye ara verilmelidir']
+      },
+      {
+        id: 'mammo',
+        name: 'Mamografi',
+        category: 'ionizing',
+        badge: 'Düşük Doz X-Işını',
+        badgeColor: 'bg-amber-100 text-amber-800',
+        summary: 'Meme dokusunun düşük dozlu X-ışınları ile sıkıştırılarak incelenmesini sağlayan özel radyografik tarama ve tanı yöntemidir.',
+        principle: 'Meme dokusu iki plaka arasında hafifçe sıkıştırılarak doku kalınlığı azaltılır; böylece hem radyasyon dozu düşer hem de erken evre mikrokalsifikasyonlar net biçimde görülür.',
+        indications: ['40 yaş üstü kadınlarda rutin meme kanseri taraması', 'Ele gelen kitle, meme başı akıntısı veya cilt çekintisi araştırması'],
+        advantages: ['Meme kanserini ele gelmeden yıllar önce saptayabilir', 'Kanser mortalitesini azaltmada kanıtlanmış tarama yöntemidir'],
+        contraindications: ['Genç ve yoğun meme dokusuna sahip hastalarda duyarlılığı azalır (USG tercih edilir)', 'Gebelikte rutin tarama amaçlı yapılmaz']
+      }
+    ];
+
+    const cases = [
+      {
+        title: '1. Trafik Kazası Sonrası Acil Kafa ve Gövde Travması',
+        recommended: 'Bilgisayarlı Tomografi (BT)',
+        reason: 'Saniyeler içinde tüm vücut kesitlerini alarak hayati tehlike oluşturan beyin kanaması, iç organ yaralanması ve omurga kırıklarını en hızlı ve net biçimde gösterir.'
+      },
+      {
+        title: '2. Gebelikte Bebek Gelişimi ve Organ Taraması',
+        recommended: 'Ultrasonografi (USG)',
+        reason: 'İyonlaştırıcı radyasyon içermez; yüksek frekanslı ses dalgaları ile anne ve fetüs için tamamen güvenli, gerçek zamanlı değerlendirme sağlar.'
+      },
+      {
+        title: '3. Bel Fıtığı (Lomber Disk Hernisi) ve Sinir Basısı Şüphesi',
+        recommended: 'Manyetik Rezonans (MR)',
+        reason: 'Omurilik, intervertebral diskler ve sinir kökleri gibi yumuşak dokuları radyasyon vermeden en yüksek kontrast çözünürlüğüyle görüntüler.'
+      },
+      {
+        title: '4. Onkolojik Hastada Tüm Vücut Metastaz Taraması',
+        recommended: 'PET-BT',
+        reason: '18F-FDG tutulumu sayesinde tümör hücrelerinin metabolik aktivitesini ve anatomik yerleşimini tek seansta tüm vücutta saptar.'
+      }
+    ];
+
+    const quizData = [
+      {
+        q: 'Aşağıdaki görüntüleme yöntemlerinden hangisinde iyonlaştırıcı radyasyon KULLANILMAZ?',
+        options: ['Bilgisayarlı Tomografi (BT)', 'Manyetik Rezonans (MR)', 'Mamografi', 'PET-BT'],
+        answer: 1,
+        explanation: 'Manyetik Rezonans (MR) güçlü manyetik alan ve radyo dalgaları kullanır; X-ışını veya radyoaktif madde içermez.'
+      },
+      {
+        q: 'Yüksek frekanslı ses dalgaları ve piezoelektrik kristaller prensibiyle çalışan yöntem hangisidir?',
+        options: ['Ultrasonografi (USG)', 'Direkt Röntgen', 'Sintigrafi', 'Floroskopi'],
+        answer: 0,
+        explanation: 'Ultrasonografi, probdaki piezoelektrik kristallerden gönderilen ses dalgalarının dokulardan yansımasıyla görüntü oluşturur.'
+      },
+      {
+        q: 'Acil servise kafa travması ve beyin kanaması şüphesiyle getirilen hastada ilk tercih edilen en hızlı yöntem hangisidir?',
+        options: ['PET-BT', 'Kontrastsız Beyin BT', 'Mamografi', 'Tiroid USG'],
+        answer: 1,
+        explanation: 'Kontrastsız Beyin BT saniyeler içinde çekilir ve akut kanamayı hiperdens (parlak beyaz) olarak anında gösterir.'
+      },
+      {
+        q: 'PET-BT çekimlerinde onkolojik tarama amacıyla en sık kullanılan radyofarmasötik madde hangisidir?',
+        options: ['Baryum Sülfat', 'Gadolinyum', '18F-FDG (Florodeoksiglukoz)', 'İyotlu Kontrast'],
+        answer: 2,
+        explanation: '18F-FDG glukoz analoğudur ve metabolik aktivitesi yüksek olan tümör hücrelerinde yoğun olarak birikir.'
+      },
+      {
+        q: '40 yaş üstü kadınlarda meme kanseri taramasında mikrokalsifikasyonları saptamak için kullanılan temel yöntem nedir?',
+        options: ['Mamografi', 'Akciğer Grafisi', 'Beyin MR', 'Doppler USG'],
+        answer: 0,
+        explanation: 'Mamografi, düşük doz X-ışını ile meme dokusundaki erken evre mikrokalsifikasyonları saptamada standart tarama yöntemidir.'
+      }
+    ];
+
+    // Render Cards
+    const cardsGrid = document.getElementById('cards-grid');
+    function renderCards(filter = 'all') {
+      cardsGrid.innerHTML = '';
+      const filtered = filter === 'all' ? modalities : modalities.filter(m => m.category === filter);
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'bg-white rounded-2xl border border-slate-200 p-6 shadow-sm hover:shadow-md hover:border-teal-400 transition cursor-pointer flex flex-col justify-between';
+        card.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${item.badgeColor}">${item.badge}</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">${item.name}</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-5">${item.summary}</p>
+          </div>
+          <div class="pt-4 border-t border-slate-100 flex items-center justify-between text-teal-600 font-semibold text-sm">
+            <span>Detayları İncele</span>
+            <span>→</span>
+          </div>
+        `;
+        card.onclick = () => openModal(item);
+        cardsGrid.appendChild(card);
+      });
+    }
+
+    // Filter Buttons
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-teal-600', 'text-white');
+          b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        });
+        btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200');
+        btn.classList.add('bg-teal-600', 'text-white');
+        renderCards(btn.dataset.filter);
+      });
+    });
+
+    // Modal
+    const modal = document.getElementById('detail-modal');
+    const modalContent = document.getElementById('modal-content');
+    function openModal(item) {
+      modalContent.innerHTML = `
+        <span class="px-3 py-1 rounded-full text-xs font-semibold ${item.badgeColor}">${item.badge}</span>
+        <h3 class="text-2xl font-bold text-slate-900 mt-3 mb-4">${item.name}</h3>
+        <div class="space-y-4 text-sm text-slate-700">
+          <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <h4 class="font-bold text-slate-900 mb-1">Çalışma Prensibi</h4>
+            <p>${item.principle}</p>
+          </div>
+          <div>
+            <h4 class="font-bold text-slate-900 mb-1.5">Başlıca Kullanım Alanları</h4>
+            <ul class="list-disc pl-5 space-y-1">${item.indications.map(i => `<li>${i}</li>`).join('')}</ul>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-200">
+              <h4 class="font-bold text-emerald-900 mb-1.5">Avantajları</h4>
+              <ul class="list-disc pl-4 space-y-1 text-emerald-800">${item.advantages.map(a => `<li>${a}</li>`).join('')}</ul>
+            </div>
+            <div class="bg-rose-50 p-4 rounded-xl border border-rose-200">
+              <h4 class="font-bold text-rose-900 mb-1.5">Sınırlılıklar / Dikkat</h4>
+              <ul class="list-disc pl-4 space-y-1 text-rose-800">${item.contraindications.map(c => `<li>${c}</li>`).join('')}</ul>
+            </div>
+          </div>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+    document.getElementById('close-modal').onclick = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    };
+    modal.onclick = (e) => {
+      if (e.target === modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    };
+
+    // Case Simulator
+    const caseButtons = document.getElementById('case-buttons');
+    const caseResult = document.getElementById('case-result');
+    function selectCase(idx) {
+      document.querySelectorAll('.case-btn').forEach((b, i) => {
+        if (i === idx) {
+          b.className = 'case-btn text-left p-4 rounded-xl font-semibold text-sm bg-teal-500 text-slate-950 transition shadow';
+        } else {
+          b.className = 'case-btn text-left p-4 rounded-xl font-medium text-sm bg-slate-800 text-slate-200 hover:bg-slate-700 border border-slate-700 transition';
+        }
+      });
+      const c = cases[idx];
+      caseResult.innerHTML = `
+        <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Önerilen İlk Basamak Yöntem</span>
+        <h3 class="text-2xl font-bold text-white mt-2 mb-4">${c.recommended}</h3>
+        <p class="text-slate-300 leading-relaxed text-base">${c.reason}</p>
+      `;
+    }
+    cases.forEach((c, idx) => {
+      const btn = document.createElement('button');
+      btn.textContent = c.title;
+      btn.onclick = () => selectCase(idx);
+      caseButtons.appendChild(btn);
+    });
+
+    // Quiz
+    let currentQ = 0;
+    let score = 0;
+    const quizContainer = document.getElementById('quiz-container');
+    function renderQuiz() {
+      if (currentQ >= quizData.length) {
+        quizContainer.innerHTML = `
+          <div class="text-center py-6">
+            <div class="text-4xl font-extrabold text-teal-600 mb-2">${score} / ${quizData.length}</div>
+            <h3 class="text-xl font-bold text-slate-900 mb-2">Test Tamamlandı!</h3>
+            <p class="text-slate-600 mb-6">Tıbbi görüntüleme teknikleri bilgi testini tamamladınız.</p>
+            <button onclick="restartQuiz()" class="bg-teal-600 hover:bg-teal-700 text-white font-semibold px-6 py-2.5 rounded-xl transition">Tekrar Çöz</button>
+          </div>
+        `;
+        return;
+      }
+      const item = quizData[currentQ];
+      quizContainer.innerHTML = `
+        <div class="flex items-center justify-between text-xs font-semibold text-slate-500 mb-4">
+          <span>SORU ${currentQ + 1} / ${quizData.length}</span>
+          <span>SKOR: ${score}</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-5">${item.q}</h3>
+        <div class="space-y-3" id="quiz-options">
+          ${item.options.map((opt, idx) => `
+            <button onclick="checkAnswer(${idx})" class="quiz-opt w-full text-left p-4 rounded-xl border border-slate-200 hover:border-teal-500 hover:bg-teal-50/50 font-medium text-sm transition">
+              ${opt}
+            </button>
+          `).join('')}
+        </div>
+        <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-xl text-sm"></div>
+      `;
+    }
+    window.checkAnswer = (selected) => {
+      const item = quizData[currentQ];
+      const buttons = document.querySelectorAll('.quiz-opt');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === item.answer) {
+          b.classList.add('bg-emerald-50', 'border-emerald-500', 'text-emerald-900', 'font-bold');
+        } else if (i === selected) {
+          b.classList.add('bg-rose-50', 'border-rose-500', 'text-rose-900');
+        }
+      });
+      const fb = document.getElementById('quiz-feedback');
+      fb.classList.remove('hidden');
+      if (selected === item.answer) {
+        score++;
+        fb.className = 'mt-5 p-4 rounded-xl text-sm bg-emerald-50 text-emerald-900 border border-emerald-200';
+        fb.innerHTML = `<strong>Doğru!</strong> ${item.explanation}`;
+      } else {
+        fb.className = 'mt-5 p-4 rounded-xl text-sm bg-rose-50 text-rose-900 border border-rose-200';
+        fb.innerHTML = `<strong>Yanlış.</strong> ${item.explanation}`;
+      }
+      fb.innerHTML += `<div class="mt-4"><button onclick="nextQuestion()" class="bg-slate-900 text-white px-4 py-2 rounded-lg text-xs font-semibold">Sonraki Soru →</button></div>`;
+    };
+    window.nextQuestion = () => {
+      currentQ++;
+      renderQuiz();
+    };
+    window.restartQuiz = () => {
+      currentQ = 0;
+      score = 0;
+      renderQuiz();
+    };
+
+    renderCards();
+    selectCase(0);
+    renderQuiz();
+  </script>
+</body>
+</html>
